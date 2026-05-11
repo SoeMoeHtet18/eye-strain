@@ -25,7 +25,7 @@ export function useSystemAwareness() {
           IdleDetector.requestPermission().then((status) => {
             if (status === 'granted') tryStart()
             else startFallback()
-          })
+          }).catch(() => startFallback())
         } else {
           tryStart()
         }
