@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-calm-50 text-calm-900 antialiased;
+  min-height: 100vh;
+}
+
+/* Soft glow pulse for the active timer */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.3; }
+}
+
+.glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Tunnel depth-perception rings */
+@keyframes tunnel-expand {
+  0% {
+    transform: scale(0.05);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.tunnel-ring {
+  animation: tunnel-expand 3.6s ease-out infinite;
+}
+
+/* Blink reminder pulse */
+@keyframes blink-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  30% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+}
+
+.blink-icon {
+  animation: blink-pulse 3s ease-in-out infinite;
+}
+
+/* Welcome-back toast entrance */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
